@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Name - Futuristic Portfolio</title>
+    <style>
+        /* IMPORT FONTS - Replace with your preferred futuristic fonts */
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;600&display=swap');
+        
+        /* GLOBAL VARIABLES - Customize colors here */
+        :root {
+            --primary-cyan: #00ffff;
+            --primary-magenta: #ff0080;
+            --primary-purple: #8000ff;
+            --neon-blue: #0080ff;
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --text-primary: #ffffff;
+            --text-secondary: #cccccc;
+            --shadow-glow: 0 0 20px rgba(0, 255, 255, 0.3);
+        }
+
+        /* RESET & BASE STYLES */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Exo 2', sans-serif;
+            background: linear-gradient(45deg, #0a0a0a, #1a0a2e, #16213e);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* ANIMATED BACKGROUND PARTICLES */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.3;
+        }
+
+        .particle {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: var(--primary-cyan);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); opacity: 0; }
+            50% { transform: translateY(-20px) rotate(180deg); opacity: 1; }
+        }
+
+        /* GLASSMORPHISM COMPONENTS */
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: var(--shadow-glow);
+            transition: all 0.3s ease;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 40px rgba(0, 255, 255, 0.4);
+            border-color: var(--primary-cyan);
+        }
+
+        /* NAVIGATION */
+        nav {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1000;
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            border: 1px solid var(--glass-border);
+            border-radius: 50px;
+            padding: 0.5rem 1rem;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+
+        nav a:hover, nav a.active {
+            color: var(--primary-cyan);
+            background: rgba(0, 255, 255, 0.1);
+            box-shadow: 0 0 15px rgba(0, 255, 255, 0.3);
+        }
+
+        /* SECTION STYLING */
+        section {
+            min-height: 100vh;
+            padding: 100px 2rem 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* HOME SECTION */
+        .hero {
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-family: 'Orbitron', monospace;
+            font-size: 4rem;
+            font-weight: 900;
+            background: linear-gradient(45deg, var(--primary-cyan), var(--primary-magenta), var(--primary-purple));
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-bottom: 1rem;
+            animation: glow-pulse 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow-pulse {
+            from { filter: drop-shadow(0 0 20px var(--primary-cyan)); }
+            to { filter: drop-shadow(0 0 40px var(--primary-magenta)); }
+        }
+
+        .tagline {
+            font-size: 1.5rem;
+            color: var(--text-secondary);
+            margin-bottom: 3rem;
+            font-weight: 300;
+        }
+
+        /* NEON BUTTON */
+        .cta-button {
+            background: linear-gradient(45deg, var(--primary-cyan), var(--primary-magenta));
+            border: none;
+            padding: 1rem 3rem;
+            border-radius: 50px;
+            color: white;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0, 255, 255, 0.5);
+        }
+
+        .cta-button:hover::before {
+            left: 100%;
+        }
+
+        /* ABOUT SECTION */
+        .about-container {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 3rem;
+            align-items: center;
+            width: 100%;
+        }
+
+        .profile-image {
+            width: 250px;
+            height: 250px;
+            border-radius: 20px;
+            background: linear-gradient(45deg, var(--primary-cyan), var(--primary-magenta));
+            padding: 3px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .profile-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 17px;
+        }
+
+        .profile-placeholder {
+            width: 100%;
+            height: 100%;
+            background: var(--glass-bg);
+            border-radius: 17px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+            font-size: 1.2rem;
+        }
+
+        /* SKILLS SECTION */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            width: 100%;
+            margin-top: 2rem;
+        }
+
+        .skill-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            border: 1px solid var(--glass-border);
+            border-radius: 15px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .skill-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary-cyan), var(--primary-magenta), var(--primary-purple));
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(128, 0, 255, 0.3);
+            border-color: var(--primary-purple);
+        }
+
+        .skill-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        /* PROJECTS SECTION */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            width: 100%;
+            margin-top: 2rem;
+        }
+
+        .project-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            position: relative;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px) rotateX(5deg);
+            box-shadow: 0 20px 60px rgba(255, 0, 128, 0.4);
+        }
+
+        .project-image {
+            height: 200px;
+            background: linear-gradient(135deg, var(--primary-cyan), var(--primary-magenta));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-content {
+            padding: 1.5rem;
+        }
+
+        .project-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .project-link {
+            padding: 0.5rem 1rem;
+            background: rgba(0, 255, 255, 0.1);
+            border: 1px solid var(--primary-cyan);
+            border-radius: 25px;
+            color: var(--primary-cyan);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .project-link:hover {
+            background: var(--primary-cyan);
+            color: black;
+            box-shadow: 0 0 15px var(--primary-cyan);
+        }
+
+        /* CONTACT SECTION */
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            width: 100%;
+            align-items: start;
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            margin-bottom: 0.5rem;
+            color: var(--primary-cyan);
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 10px;
+            padding: 1rem;
+            color: white;
+            font-family: inherit;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-cyan);
+            box-shadow: 0 0 15px rgba(0, 255, 255, 0.3);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .social-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-cyan);
+            text-decoration: none;
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(15px);
+        }
+
+        .social-icon:hover {
+            transform: translateY(-5px) rotate(10deg);
+            box-shadow: 0 10px 30px rgba(0, 255, 255, 0.5);
+            color: white;
+            background: var(--primary-cyan);
+        }
+
+        /* SECTION HEADERS */
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-header h2 {
+            font-family: 'Orbitron', monospace;
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(45deg, var(--primary-cyan), var(--primary-purple));
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .section-header p {
+            color: var(--text-secondary);
+            font-size: 1.2rem;
+        }
+
+        /* RESPONSIVE DESIGN */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            nav ul {
+                gap: 1rem;
+            }
+            
+            .about-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .skills-grid,
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            section {
+                padding: 80px 1rem 2rem;
+            }
+        }
+
+        /* SCROLL ANIMATIONS */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- ANIMATED BACKGROUND -->
+    <div class="bg-animation" id="bgAnimation"></div>
+
+    <!-- NAVIGATION -->
+    <nav>
+        <ul>
+            <li><a href="#home" class="nav-link active">Home</a></li>
+            <li><a href="#about" class="nav-link">About</a></li>
+            <li><a href="#skills" class="nav-link">Skills</a></li>
+            <li><a href="#projects" class="nav-link">Projects</a></li>
+            <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- HOME SECTION -->
+    <section id="home" class="hero">
+        <h1 class="fade-in">Delina</h1>
+        <p class="tagline fade-in">Crafting Digital Experiences of the Future</p>
+        <button class="cta-button fade-in">Let's Create Magic</button>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about">
+        <div class="section-header fade-in">
+            <h2>About Me</h2>
+            <p>Discover the person behind the pixels</p>
+        </div>
+        <div class="about-container fade-in">
+            <div class="profile-image">
+                <!-- Replace with your actual photo -->
+                <div class="profile-placeholder"><img src="./WhatsApp Image 2025-09-25 at 10.59.05 AM.jpeg" alt="" style="width: 300px; height: 300px;"></div>
+            </div>
+            <div class="glass-card">
+                <h3 style="color: var(--primary-cyan); margin-bottom: 1rem; font-size: 1.5rem;">Hello, I'm Delina</h3>
+                <p style="margin-bottom: 1rem;">
+                    Hello, I’m Delina – a digital architect exploring the intersection of creativity, code, and cosmic design. My world revolves around crafting futuristic user experiences, blending glass-like interfaces with neon-lit storytelling.
+                </p>
+                <p style="margin-bottom: 1rem;">
+                    I specialize in building immersive web spaces that feel alive — where every button glows, every card shimmers, and every interaction feels like a step into the future.
+                </p>
+                <p>
+                    Let's build something extraordinary together!
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SKILLS SECTION -->
+    <section id="skills">
+        <div class="section-header fade-in">
+            <h2>Skills</h2>
+            <p>Technologies that power my creativity</p>
+        </div>
+        <div class="skills-grid fade-in">
+            <div class="skill-card">
+                <h3 style="color: var(--primary-cyan); margin-bottom: 1rem;">Frontend Development</h3>
+                <p>HTML5, CSS3, JavaScript, React, Vue.js, TypeScript</p>
+            </div>
+            <div class="skill-card">
+                <h3 style="color: var(--primary-magenta); margin-bottom: 1rem;">Backend Development</h3>
+                <p>Node.js, Python, PHP, Express, Django, REST APIs</p>
+            </div>
+            <div class="skill-card">
+                <h3 style="color: var(--primary-purple); margin-bottom: 1rem;">Design & UI/UX</h3>
+                <p>Figma, Adobe Creative Suite, Blender, 3D Modeling</p>
+            </div>
+            <div class="skill-card">
+                <h3 style="color: var(--neon-blue); margin-bottom: 1rem;">Tools & Technologies</h3>
+                <p>Git, Docker, AWS, Firebase, MongoDB, PostgreSQL</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROJECTS SECTION -->
+    <section id="projects">
+        <div class="section-header fade-in">
+            <h2>Projects</h2>
+            <p>A showcase of my finest work</p>
+        </div>
+        <div class="projects-grid fade-in">
+            <div class="project-card">
+                <div class="project-image">
+                    <img src="./Predictive_Analytics_in_Healthcare_Projects.png" alt="" ; style="height: 300px; width: 400px;">
+                </div>
+                <div class="project-content">
+                    <h3 style="color: var(--primary-cyan); margin-bottom: 1rem;">Patient Behavior Prediction Using Machine Learning</h3>
+                    <p style="margin-bottom: 1rem;">
+                        Developed a machine learning model using Random Forest to predict patient appointment behavior based on health and behavioral data. Improved healthcare decision-making by analyzing key factors like age, gender, health score, and follow-up needs.
+                    </p>
+                    <div class="project-links">
+                        <a href="https://github.com/DelinaFilkins/Patient-Behavior-Prediction-Using-Machine-Learning" class="project-link">GitHub</a>
+                    </div>
+                </div>
+            </div>
+            <div class="project-card">
+                <div class="project-image">
+                    <img src="./img01.jpg" alt="" ; style="height: 300px; width: 400px;">
+                </div>
+                <div class="project-content">
+                    <h3 style="color: var(--primary-magenta); margin-bottom: 1rem;">Medical Chatbot Assistant</h3>
+                    <p style="margin-bottom: 1rem;">
+                        Medical Chatbot Assistant is a Flask-based web application that simulates an AI-powered chatbot for basic medical support. While it mimics AI responses with fixed outputs, it lays the foundation for future integration with real AI services like Google Gemini for symptom analysis and treatment suggestions
+                    </p>
+                    <div class="project-links">
+                        <a href="https://github.com/DelinaFilkins/-Medical-Chatbot-Assistant" class="project-link">GitHub</a>
+                    </div>
+                </div>
+            </div>
+            <div class="project-card">
+                <div class="project-image">
+                    <img src="./Diabetes-Prediction-Using-Machine-Learning.webp" alt="">
+                </div>
+                <div class="project-content">
+                    <h3 style="color: var(--primary-purple); margin-bottom: 1rem;">Diabetes Prediction using Machine Learning</h3>
+                    <p style="margin-bottom: 1rem;">
+                        This project builds a diabetes prediction model using a Random Forest Classifier trained on selected health metrics like Glucose, Blood Pressure, BMI, and Age. It evaluates the model’s performance using accuracy, confusion matrix, and classification report after feature scaling.
+                    </p>
+                    <div class="project-links">
+                        <a href="https://github.com/DelinaFilkins/diabetes" class="project-link">GitHub</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact">
+        <div class="section-header fade-in">
+            <h2>Contact</h2>
+            <p>Let's bring your vision to life</p>
+        </div>
+        <div class="contact-container fade-in">
+            <form class="contact-form glass-card">
+                <div class="form-group">
+                    <label>Name</label>
+                    <input type="text" required>
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" required>
+                </div>
+                <div class="form-group">
+                    <label>Subject</label>
+                    <input type="text" required>
+                </div>
+                <div class="form-group">
+                    <label>Message</label>
+                    <textarea rows="5" required></textarea>
+                </div>
+                <button type="submit" class="cta-button">Send Message</button>
+                <div style="text-align: center; margin-top: 2rem;">
+                    <p style="color: var(--text-secondary);">
+                        <t1>Contact</t1><br>
+                        <p>
+                            📧 Email: <a href="mailto:delinafilkins2004@gmail.com" style="color: cyan;">delinafilkins2004@gmail.com</a>
+                        </p>
+                        <p>
+                            📞 Phone: <a href="tel:+919876543210" style="color: cyan;">+91 98765 43210</a>
+                        </p>
+                        <p>
+                            📍 Location: Chennai, India
+                        </p>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <script>
+        // PARTICLE ANIMATION SYSTEM
+        function createParticles() {
+            const bgAnimation = document.getElementById('bgAnimation');
+            const particleCount = 50;
+
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                
+                // Random positioning
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                
+                // Random animation delay
+                particle.style.animationDelay = Math.random() * 6 + 's';
+                
+                // Random colors
+                const colors = ['var(--primary-cyan)', 'var(--primary-magenta)', 'var(--primary-purple)'];
+                particle.style.background = colors[Math.floor(Math.random() * colors.length)];
+                
+                bgAnimation.appendChild(particle);
+            }
+        }
+
+        // SMOOTH SCROLLING NAVIGATION
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const targetId = link.getAttribute('href');
+                const targetSection = document.querySelector(targetId);
+                
+                targetSection.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+                
+                // Update active navigation
+                document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+                link.classList.add('active');
+            });
+        });
+
+        // SCROLL ANIMATIONS
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all fade-in elements
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // NAVIGATION ACTIVE STATE ON SCROLL
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.nav-link');
+            
+            let currentSection = '';
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (scrollY >= (sectionTop - 200)) {
+                    currentSection = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${currentSection}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // FORM SUBMISSION HANDLING
+        document.querySelector('.contact-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // Add your form submission logic here
+            // For example, integrate with EmailJS, Formspree, or your backend
+            
+            alert('Message sent! I\'ll get back to you soon.');
+            e.target.reset();
+        });
+
+        // CTA BUTTON CLICK HANDLER
+        document.querySelector('.cta-button').addEventListener('click', () => {
+            document.querySelector('#contact').scrollIntoView({
+                behavior: 'smooth'
+            });
+        });
+
+        // INITIALIZE PARTICLES ON LOAD
+        window.addEventListener('load', () => {
+            createParticles();
+            
+            // Add initial visible class to first section
+            document.querySelector('.hero .fade-in').classList.add('visible');
+        });
+
+        // ENHANCED HOVER EFFECTS FOR CARDS
+        document.querySelectorAll('.glass-card, .skill-card, .project-card').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                
+                const rotateX = (y - centerY) / 20;
+                const rotateY = (centerX - x) / 20;
+                
+                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateZ(10px)`;
+            });
+            
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) translateZ(0)';
+            });
+        });
+    </script>
+</body>
+</html>
